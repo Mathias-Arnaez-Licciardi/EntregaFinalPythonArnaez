@@ -1,0 +1,15 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}{{ message_obj.subject }} - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>{{ message_obj.subject }}</h1>
+    <a href="{% url 'inbox' %}" class="btn btn-secondary btn-sm">Volver</a>
+</div>
+
+<div class="card" style="max-width: 760px;">
+    <p class="meta">De {{ message_obj.sender.username }} para {{ message_obj.recipient.username }} - {{ message_obj.created_at|date:"d/m/Y H:i" }}</p>
+    <p>{{ message_obj.body|linebreaks }}</p>
+</div>
+{% endblock %}

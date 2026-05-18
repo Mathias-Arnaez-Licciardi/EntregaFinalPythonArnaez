@@ -1,0 +1,21 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Login - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header"><h1>Login</h1></div>
+<div class="form-card">
+    <form method="post">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Ingresar</button>
+        <a href="{% url 'signup' %}" class="btn btn-secondary">Crear cuenta</a>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}{{ post.titulo }} - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div style="max-width: 760px;">
+    <div style="margin-bottom: 1rem;">
+        <a href="{% url 'pages' %}" class="btn btn-secondary btn-sm">Volver a Pages</a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'page_update' post.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+            <a href="{% url 'page_delete' post.pk %}" class="btn btn-danger btn-sm">Borrar</a>
+        {% endif %}
+    </div>
+
+    {% if post.categoria %}
+        <span class="tag tag-purple" style="margin-bottom: 1rem; display: inline-block;">{{ post.categoria.nombre }}</span>
+    {% endif %}
+
+    <h1 style="font-size: 2.2rem; margin-bottom: 0.8rem;">{{ post.titulo }}</h1>
+    {% if post.subtitulo %}
+        <p style="color: var(--accent2); font-size: 1.15rem;">{{ post.subtitulo }}</p>
+    {% endif %}
+
+    <div class="meta" style="margin-bottom: 2rem; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+        <span>{{ post.autor.nombre_completo }}</span>
+        <span>{{ post.fecha_publicacion|date:"d \d\e F \d\e Y" }}</span>
+        {% if post.actualizado_en != post.publicado_en %}
+            <span>Actualizado: {{ post.actualizado_en|date:"d/m/Y" }}</span>
+        {% endif %}
+    </div>
+
+    {% if post.imagen %}
+        <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="post-image">
+    {% endif %}
+
+    {% if post.resumen %}
+        <div style="background: var(--surface2); border-left: 3px solid var(--accent); padding: 1rem 1.2rem; border-radius: 0 8px 8px 0; margin-bottom: 2rem; color: var(--muted); font-style: italic;">
+            {{ post.resumen }}
+        </div>
+    {% endif %}
+
+    <div style="line-height: 1.9; font-size: 1.05rem;">
+        {{ post.contenido|safe }}
+    </div>
+</div>
+{% endblock %}

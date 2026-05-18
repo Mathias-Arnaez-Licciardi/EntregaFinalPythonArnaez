@@ -1,0 +1,65 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Pages - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Pages</h1>
+    {% if user.is_authenticated %}
+        <a href="{% url 'page_create' %}" class="btn btn-primary">+ Nueva Page</a>
+    {% endif %}
+</div>
+
+<div class="form-card" style="margin-bottom: 2rem;">
+    <form method="get">
+        <div style="display: flex; gap: 0.8rem;">
+            <input type="search" name="q" value="{{ consulta }}" class="form-control" placeholder="Buscar por título, subtítulo o contenido...">
+            <button type="submit" class="btn btn-primary">Buscar</button>
+        </div>
+    </form>
+</div>
+
+{% if posts %}
+    <div class="card-grid">
+        {% for post in posts %}
+        <div class="card">
+            {% if post.imagen %}
+                <img src="{{ post.imagen.url }}" alt="{{ post.titulo }}" class="post-image">
+            {% endif %}
+            {% if post.categoria %}
+                <span class="tag" style="margin-bottom: 0.8rem; display: inline-block;">{{ post.categoria.nombre }}</span>
+            {% endif %}
+            <h3>
+                <a href="{% url 'page_detail' post.pk %}" style="text-decoration: none; color: var(--text);">
+                    {{ post.titulo }}
+                </a>
+            </h3>
+            {% if post.subtitulo %}
+                <p style="color: var(--accent2); font-size: 0.9rem;">{{ post.subtitulo }}</p>
+            {% endif %}
+            {% if post.resumen %}
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">{{ post.resumen }}</p>
+            {% else %}
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">{{ post.contenido|striptags|truncatechars:120 }}</p>
+            {% endif %}
+            <div style="margin-top: 1rem;">
+                <a href="{% url 'page_detail' post.pk %}" class="btn btn-secondary btn-sm">Leer más</a>
+                {% if user.is_authenticated %}
+                    <a href="{% url 'page_update' post.pk %}" class="btn btn-secondary btn-sm">Editar</a>
+                    <a href="{% url 'page_delete' post.pk %}" class="btn btn-danger btn-sm">Borrar</a>
+                {% endif %}
+            </div>
+            <div class="meta" style="margin-top: 1rem; display: flex; justify-content: space-between; align-items: center;">
+                <span>{{ post.autor }}</span>
+                <span>{{ post.fecha_publicacion|date:"d/m/Y" }}</span>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state">
+        <div class="icon">📝</div>
+        <p>{% if consulta %}No se encontraron páginas para "{{ consulta }}".{% else %}No hay páginas aún.{% endif %}</p>
+    </div>
+{% endif %}
+{% endblock %}

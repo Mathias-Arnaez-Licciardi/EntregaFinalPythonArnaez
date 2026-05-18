@@ -1,0 +1,30 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Editar Perfil - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Editar perfil</h1>
+    <a href="{% url 'profile' %}" class="btn btn-secondary btn-sm">Cancelar</a>
+</div>
+<div class="form-card">
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {% for field in user_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        {% for field in profile_form %}
+            <div class="form-group">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {{ field.errors }}
+            </div>
+        {% endfor %}
+        <button class="btn btn-primary" type="submit">Guardar cambios</button>
+    </form>
+</div>
+{% endblock %}

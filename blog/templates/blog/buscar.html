@@ -1,0 +1,66 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Buscar Pages - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Buscar Pages</h1>
+</div>
+
+<div class="form-card" style="margin-bottom: 2rem;">
+    <form method="get">
+        <div class="form-group" style="margin-bottom: 0;">
+            <label for="{{ form.consulta.id_for_label }}">{{ form.consulta.label }}</label>
+            <div style="display: flex; gap: 0.8rem; margin-top: 0.4rem;">
+                {{ form.consulta }}
+                <button type="submit" class="btn btn-primary" style="white-space: nowrap;">Buscar</button>
+            </div>
+        </div>
+    </form>
+</div>
+
+{% if consulta %}
+    <div style="margin-bottom: 1.5rem;">
+        <p class="meta">
+            {% if resultados %}
+                Se encontraron <strong style="color: var(--accent);">{{ resultados|length }}</strong> resultado{{ resultados|length|pluralize:"s" }} para "<em>{{ consulta }}</em>"
+            {% else %}
+                No se encontraron resultados para "<em>{{ consulta }}</em>"
+            {% endif %}
+        </p>
+    </div>
+
+    {% if resultados %}
+        <div class="card-grid">
+            {% for post in resultados %}
+            <div class="card">
+                {% if post.categoria %}
+                    <span class="tag" style="margin-bottom: 0.8rem; display: inline-block;">{{ post.categoria.nombre }}</span>
+                {% endif %}
+                <h3>
+                    <a href="{% url 'page_detail' post.pk %}" style="text-decoration: none; color: var(--text);">
+                        {{ post.titulo }}
+                    </a>
+                </h3>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-top: 0.5rem;">
+                    {{ post.contenido|striptags|truncatechars:120 }}
+                </p>
+                <div class="meta" style="margin-top: 1rem; display: flex; justify-content: space-between;">
+                    <span>✍️ {{ post.autor }}</span>
+                    <span>{{ post.publicado_en|date:"d/m/Y" }}</span>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <div class="icon">🔎</div>
+            <p>Intentá con otras palabras.</p>
+        </div>
+    {% endif %}
+{% else %}
+    <div class="empty-state" style="padding: 2rem;">
+        <p style="color: var(--muted);">Ingresá una palabra clave para buscar pages por título o contenido.</p>
+    </div>
+{% endif %}
+{% endblock %}

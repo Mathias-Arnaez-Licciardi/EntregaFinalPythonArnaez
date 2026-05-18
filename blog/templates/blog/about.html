@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}About - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div style="max-width: 760px;">
+    <div class="page-header">
+        <h1>Acerca de mí</h1>
+    </div>
+
+    <div class="card">
+        <h2>Hola, soy Mathias Arnaez</h2>
+        <p>
+            Este blog forma parte de mi entrega final de Python con Django. La idea del sitio es
+            compartir páginas, apuntes y artículos sobre programación, aprendizaje y tecnología.
+        </p>
+        <p>
+            En este proyecto trabajé con vistas basadas en clases, autenticación, perfiles,
+            formularios con imágenes, texto enriquecido con CKEditor, mensajes entre usuarios y
+            administración desde Django Admin.
+        </p>
+        <a href="{% url 'pages' %}" class="btn btn-primary">Ver pages</a>
+    </div>
+</div>
+{% endblock %}

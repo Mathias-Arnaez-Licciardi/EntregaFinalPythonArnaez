@@ -1,0 +1,29 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Perfil - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Mi perfil</h1>
+    <div>
+        <a href="{% url 'edit_profile' %}" class="btn btn-primary btn-sm">Editar perfil</a>
+        <a href="{% url 'change_password' %}" class="btn btn-secondary btn-sm">Cambiar contraseña</a>
+    </div>
+</div>
+
+<div class="card" style="display: flex; gap: 1.5rem; align-items: flex-start; max-width: 760px;">
+    {% if profile.avatar %}
+        <img src="{{ profile.avatar.url }}" alt="{{ user.username }}" class="avatar">
+    {% else %}
+        <div class="avatar"></div>
+    {% endif %}
+    <div>
+        <h2>{{ user.first_name|default:user.username }} {{ user.last_name }}</h2>
+        <p class="meta">{{ user.email }}</p>
+        <p><strong>Usuario:</strong> {{ user.username }}</p>
+        <p><strong>Biografía:</strong> {{ profile.biografia|default:"Sin biografía cargada." }}</p>
+        {% if profile.link %}<p><strong>Link:</strong> <a href="{{ profile.link }}" target="_blank">{{ profile.link }}</a></p>{% endif %}
+        {% if profile.fecha_nacimiento %}<p><strong>Fecha de nacimiento:</strong> {{ profile.fecha_nacimiento|date:"d/m/Y" }}</p>{% endif %}
+    </div>
+</div>
+{% endblock %}

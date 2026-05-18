@@ -1,0 +1,28 @@
+{% extends 'blog/base.html' %}
+
+{% block titulo %}Mensajes - MathiBlog{% endblock %}
+
+{% block contenido %}
+<div class="page-header">
+    <h1>Mensajes recibidos</h1>
+    <div>
+        <a href="{% url 'create_message' %}" class="btn btn-primary btn-sm">Nuevo mensaje</a>
+        <a href="{% url 'sent_messages' %}" class="btn btn-secondary btn-sm">Enviados</a>
+    </div>
+</div>
+
+{% if messages_received %}
+    <div class="card-grid">
+        {% for msg in messages_received %}
+            <div class="card">
+                <h3><a href="{% url 'message_detail' msg.pk %}">{{ msg.subject }}</a></h3>
+                <p class="meta">De {{ msg.sender.username }} - {{ msg.created_at|date:"d/m/Y H:i" }}</p>
+                <p>{{ msg.body|truncatechars:120 }}</p>
+                {% if not msg.read %}<span class="tag">Nuevo</span>{% endif %}
+            </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="empty-state"><p>No tenés mensajes recibidos.</p></div>
+{% endif %}
+{% endblock %}
