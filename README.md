@@ -87,3 +87,6 @@ requirements.txt     Dependencias
 ## Importante para la entrega
 
 El archivo `db.sqlite3` y la carpeta `media/` están excluidos en `.gitignore`, tal como pide la consigna. Para probar en otra computadora hay que ejecutar `python manage.py migrate` y crear contenido nuevo desde el admin o desde la web.
+
+## link video de demostracion
+https://drive.google.com/file/d/184ZMegRyiR8Y6je_YZVtFZhVf_ymuW8g/view?usp=sharing 
